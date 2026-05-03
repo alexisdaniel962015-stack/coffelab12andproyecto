@@ -1,0 +1,169 @@
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #111217;
+      --surface:   #1c1e26;
+      --border:    #2a2c38;
+      --text:      #e8e6e1;
+      --muted:     #7a7a8c;
+      --accent:    #c6a96c;   /* dorado café */
+      --green:     #3e7d5a;
+      --green-bg:  #1e3d2f;
+      --sold:      #c0392b;
+      --star:      #f5c518;
+      --tab-active:#111217;
+    }
+.card{
+    width: 200px;
+    height: 300px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+ /* ── Filtros ── */
+    .filtros {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .filtro-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filtro-btn.activo {
+      background: var(--text);
+      color: var(--tab-active);
+    }
+
+    .filtro-btn:not(.activo) {
+      background: transparent;
+      color: var(--muted);
+    }
+     /* ── Grid ── */
+    #lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    /* ── Card ── */
+    .card {
+      background: var(--muted);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ /* ── Imagen wrapper ── */
+    .img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .img-wrapper img {
+      transform: scale(1.05);
+    }
+     /* badge Popular */
+    .badge-popular {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #111;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 100px;
+    }
+     /* ── Card body ── */
+    .card-body {
+      padding: 14px 14px 16px;
+    }
+    
+    /* nombre + precio */
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cafe-nombre {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cafe-precio {
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: var(--green-bg);
+      color: #5cb88a;
+      padding: 3px 9px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    /* rating */
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .star-icon { color: var(--star); font-size: 0.9rem; }
+
+    .rating-num {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* sold out */
+    .sold-out-label {
+      font-size: 0.82rem;
+      color: var(--sold);
+      font-weight: 500;
+    }
